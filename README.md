@@ -70,7 +70,7 @@
 |---|---|---|---|---|
 | **Общая земля** | `GND` | `GND` | Pin 3 / 38 | На синюю шину `-` макетки |
 | **Питание 5V** | `5V` | `VBUS` | Pin 40 | На красную шину `+` (для серво и DFPlayer) |
-| **OLED SSD1306** | `VCC` | `3V3(OUT)` | Pin 36 | Питание экрана 3.3V |
+| **OLED SSD1306** | `VDD` (`VCC`) | `3V3(OUT)` | Pin 36 | Питание экрана 3.3V (на плате порядок `GND / VDD / SCL / SDA`) |
 | **OLED SSD1306** | `GND` | `GND` | Шина `-` | Общая земля |
 | **OLED SSD1306** | `SDA` | `GP0` | Pin 1 | I2C0 Data |
 | **OLED SSD1306** | `SCL` | `GP1` | Pin 2 | I2C0 Clock |
@@ -88,8 +88,8 @@
 
 ## Подготовка до первой сборки
 
-- [ ] Установить [Thonny](https://thonny.org/) на Mac
-- [ ] Скачать прошивку **MicroPython** для Raspberry Pi Pico (`.uf2`) — либо поставить прямо из Thonny (*Tools → Options → Interpreter → Install or update MicroPython*)
+- [x] **MicroPython уже прошит на Pico H, а OLED-экран проверен** (прошивать заново не нужно!)
+- [ ] Установить [Thonny](https://thonny.org/) на ноутбук, с которого будете собирать робота
 - [x] Подготовить 11 авторских эмоций + 2 кадра моргания (`faces/` → `firmware/faces.py`)
 - [x] Подготовить 4 стартовых звука (`sounds/01/001.mp3`–`004.mp3`) для этапа `1d`
 - [ ] Скопировать `sounds/01/` на microSD (FAT32) и выполнить `dot_clean /Volumes/ИМЯ_КАРТЫ`

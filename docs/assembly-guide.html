@@ -694,7 +694,7 @@
       </label>
       <label class="list-row">
         <input type="checkbox" data-key="p-oled">
-        <span class="row-main"><strong>OLED 0.96" I2C (128×64)</strong><span class="row-note">Белый, 4 припаянных пина (VCC, GND, SDA, SCL)</span></span>
+        <span class="row-main"><strong>OLED 0.96" I2C (128×64)</strong><span class="row-note">Белый, 4 припаянных пина (GND, VDD, SCL, SDA) · проверен</span></span>
         <span class="row-right">1 шт.</span>
       </label>
       <label class="list-row">
@@ -849,17 +849,20 @@
   <!-- 04 STEP 0 -->
   <section class="beat" id="step0">
     <div class="eyebrow-row">
-      <div class="eyebrow">04 — Шаг 0 · 10 минут</div>
+      <div class="eyebrow">04 — Шаг 0 · 3 минуты</div>
       <label class="done-check"><input type="checkbox" class="stage-check" data-key="s-0">Этап выполнен</label>
     </div>
-    <h2>Подготовка Pico H<br>и установка MicroPython</h2>
+    <h2>Установка Thonny<br>и подключение к Pico H</h2>
     <div class="divider"></div>
-    <ol class="num-list">
-      <li>Установите <strong>Thonny</strong> с <code>thonny.org</code>.</li>
+    <div class="rule-note">
+      <strong>MicroPython уже установлен на Pico H (а OLED-экран проверен).</strong> Прошивать микроконтроллер заново и зажимать кнопку <code>BOOTSEL</code> <strong>не нужно</strong> — достаточно поставить Thonny на ноутбук и выбрать интерпретатор.
+    </div>
+    <ol class="num-list" style="margin-top:1.1rem;">
+      <li>Установите <strong>Thonny</strong> с <code>thonny.org</code> на ноутбук.</li>
       <li>Вставьте <strong>Pico H</strong> в макетную плату MB-102 вдоль центрального «жёлоба» USB-разъёмом к краю платы — один ряд ножек слева от жёлоба, второй справа.</li>
-      <li>Зажмите белую кнопку <code>BOOTSEL</code> на плате, подключите micro-USB к ноутбуку и отпустите кнопку — в Finder появится диск <code>RPI-RP2</code>.</li>
-      <li>В Thonny откройте <em>Run → Configure interpreter...</em> → выберите <strong>MicroPython (Raspberry Pi Pico)</strong> → нажмите <strong>Install or update MicroPython</strong> → выберите <code>Raspberry Pi Pico / Pico H</code> → <strong>Install</strong>.</li>
-      <li>Проверьте связь: в нижней панели <em>Shell</em> наберите <code>print("Привет, робот!")</code> и нажмите Enter.</li>
+      <li>Подключите micro-USB к ноутбуку (обычно, <strong>без</strong> кнопки <code>BOOTSEL</code>).</li>
+      <li>В Thonny откройте <em>Run → Configure interpreter...</em> → выберите <strong>MicroPython (Raspberry Pi Pico)</strong> → нажмите <strong>OK</strong>.</li>
+      <li>Проверьте связь: в нижней панели <em>Shell</em> появится <code>&gt;&gt;&gt;</code> — наберите <code>print("Привет, робот!")</code> и нажмите Enter.</li>
     </ol>
   </section>
 
@@ -881,14 +884,14 @@
       <li><strong>Красная шина (+) = 5V (VBUS):</strong> соедините <code>VBUS</code> (<strong>Pin 40</strong>, верхний правый) с красной линией. Она нужна для серво и DFPlayer; OLED питается отдельно от 3.3V.</li>
     </ul>
 
-    <h3>Подключение OLED 0.96" I2C (строго по подписям на плате)</h3>
+    <h3>Подключение OLED 0.96" I2C (на нашей плате порядок слева направо: <code>GND / VDD / SCL / SDA</code>)</h3>
     <table>
       <thead><tr><th>Пин OLED</th><th>Пин Pico H</th><th>Физ. пин</th><th>Заметка</th></tr></thead>
       <tbody>
-        <tr><td><code>VCC</code></td><td><strong>3V3(OUT)</strong></td><td>Pin 36</td><td>5-й сверху справа</td></tr>
         <tr><td><code>GND</code></td><td><strong>Шина − (GND)</strong></td><td>Pin 3 / 38</td><td>Общая земля</td></tr>
-        <tr><td><code>SDA</code></td><td><span class="accent-text">GP0</span></td><td>Pin 1</td><td>Самый верхний слева</td></tr>
+        <tr><td><code>VDD</code></td><td><strong>3V3(OUT)</strong></td><td>Pin 36</td><td>5-й сверху справа (питание 3.3V)</td></tr>
         <tr><td><code>SCL</code></td><td><span class="accent-text">GP1</span></td><td>Pin 2</td><td>2-й сверху слева</td></tr>
+        <tr><td><code>SDA</code></td><td><span class="accent-text">GP0</span></td><td>Pin 1</td><td>Самый верхний слева</td></tr>
       </tbody>
     </table>
 
