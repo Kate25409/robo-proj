@@ -9,6 +9,7 @@
 - [Спецификация (Google Sheets)](https://docs.google.com/spreadsheets/d/1ruwER6dqF3ypTqQfOfZkpXFEKXW1Qi9lTX8Oy6_lNBE/edit?gid=0#gid=0)
 - [Интерактивная инструкция сборки (HTML, с превью лица и схемами пинов)](docs/assembly-guide.html)
 - [Пошаговая инструкция сборки (Markdown)](docs/assembly-guide.md)
+- [Памятка для ИИ-агента (`AGENTS.md`)](AGENTS.md) — точное железо, пины, нюансы `MH2024K-24SS` и команды пересборки лиц/звуков
 - Авторские эмоции (`faces/`): 11 эмоций + 2 кадра плавного моргания (`128×64`, 1-bit)
 - Стартовые звуки (`sounds/01/`): 4 мягких робо-звука (`001.mp3`–`004.mp3`), готовые для копирования на microSD
 - Стартовый код на MicroPython:
