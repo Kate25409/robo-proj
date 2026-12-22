@@ -661,7 +661,8 @@
       <a href="#step1d">08 1d Звук</a>
       <a href="#bonus">09 USB</a>
       <a href="#trouble">10 Диагностика</a>
-      <a href="#future">11 Идеи ИИ</a>
+      <a href="#lego">11 Корпус LEGO</a>
+      <a href="#future">12 Идеи ИИ</a>
       <span class="toc-spacer"></span>
       <button class="btn-ink" onclick="window.print()">Печать / PDF</button>
     </nav>
@@ -1111,7 +1112,7 @@ ENABLE_AUDIO = False</pre>
       <thead><tr><th style="width:38%">Симптом</th><th>Что проверить</th></tr></thead>
       <tbody>
         <tr><td><strong>Pico не виден в Thonny</strong></td><td>Кабель точно с передачей данных? Попробуйте другой порт хаба или подключите с зажатой кнопкой <code>BOOTSEL</code>.</td></tr>
-        <tr><td><strong>OLED не светится</strong></td><td>Проверьте порядок <code>VCC</code>/<code>GND</code> на обратной стороне платы и <code>SDA=GP0</code>, <code>SCL=GP1</code>.</td></tr>
+        <tr><td><strong>OLED не светится</strong></td><td>Проверьте порядок <code>GND / VDD / SCL / SDA</code> на плате экрана и <code>SDA=GP0</code>, <code>SCL=GP1</code>.</td></tr>
         <tr><td><strong>Экран моргает при серво или звуке</strong></td><td>Уменьшите громкость в <code>main.py</code> (<code>AUDIO_VOLUME = 15</code>), не совмещайте пик звука с серво или подключите хаб с доп. питанием.</td></tr>
         <tr><td><strong>DFPlayer молчит или трещит</strong></td><td>1) Карта FAT32 и выполнена <code>dot_clean</code>; 2) файлы в <code>01/001.mp3</code>; 3) резистор 1 кОм стоит на <code>RX</code>; 4) питание от <code>VBUS</code> (5V), не от <code>3V3</code>.</td></tr>
       </tbody>
@@ -1120,10 +1121,43 @@ ENABLE_AUDIO = False</pre>
 
   <div class="spacer"></div>
 
-  <!-- 11 FUTURE AI IDEAS -->
+  <!-- 11 LEGO BODY IDEAS -->
+  <section class="beat" id="lego">
+    <div class="eyebrow-row">
+      <div class="eyebrow">11 — Корпус без 3D-печати · LEGO City 60490</div>
+    </div>
+    <h2>Две идеи пересборки тела<br>из снегоуборщика LEGO</h2>
+    <div class="divider"></div>
+    <div class="prose">
+      <p>В распоряжении есть набор <strong>LEGO City 60490 (Snowplough, 263 детали, ~19 × 9 × 9 см)</strong> — его масштаб идеально совпадает с нашей электроникой (<code>1 пин = 8 мм</code>): OLED <code>27×28 мм</code>, динамик YDSB и серво SG90 ровно встают в <strong>4 пина</strong>, а Pico H прячется в 6–8-пиновом корпусе. Можно собрать полноценное тело сразу после макетки, не дожидаясь 3D-печати.</p>
+    </div>
+
+    <div class="def-list">
+      <div class="def-row">
+        <div class="def-key accent">Вариант А · Ровер</div>
+        <div class="def-val"><strong>«Настольный Валл-И / мини-ровер» (сразу на колёсах):</strong> оставляем широкую колёсную базу и нижнюю раму — внутри прячутся Pico H, DFPlayer и динамик (за передней решёткой радиатора, чтобы звук свободно выходил наружу). Вместо кабины ставим голову с OLED-лицом на сервоприводе SG90 + шаровых/трещоточных шарнирах от отвала, а 2 кнопки выводим на крышу.</div>
+      </div>
+      <div class="def-row">
+        <div class="def-key accent">Вариант Б · Куб</div>
+        <div class="def-val"><strong>«Куб с наушниками» (ближе к референсу):</strong> собираем компактный двухцветный корпус-голову из белых и зелёных панелей, используя <strong>шарнир откидной кабины</strong> как «капот» для быстрого доступа к Pico и microSD. Колёса либо убираем в запас до мобильной версии <code>v4</code>, либо ставим пару шин по бокам корпуса как стильные «наушники», а оранжевые маячки — сверху как антенки.</div>
+      </div>
+      <div class="def-row">
+        <div class="def-key">Полезные узлы 60490</div>
+        <div class="def-val">Шарниры отвала (<code>ball joints</code> + <code>click hinges</code>) — готовая шея или подвижные ручки; откидная кабина — крышка корпуса; решётка — сетка динамика; люк и дверцы — вывод USB-кабеля и кнопок.</div>
+      </div>
+    </div>
+
+    <div class="rule-note">
+      <strong>Про переезд в корпус и будущую езду (v4):</strong> длинная макетка MB-102 (16.5 см) в LEGO-корпус не влезет — после отладки на столе модули подключаются напрямую проводами Dupont (или через мини-макетку на 170 точек). В самом <code>60490</code> колёса без моторов, но для самоходной версии <code>v4</code> под LEGO отлично подходят моторы и сервы <strong>Geekservo</strong> (сделаны прямо в корпусе с LEGO-отверстиями и крестовой осью, управляются с Pico H).
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+
+  <!-- 12 FUTURE AI IDEAS -->
   <section class="beat" id="future">
     <div class="eyebrow-row">
-      <div class="eyebrow">11 — На вырост · Версии 1e / 2 / 3</div>
+      <div class="eyebrow">12 — На вырост · Версии 1e / 2 / 3</div>
     </div>
     <h2>Идеи для этапа с ИИ-агентом<br>(чтобы не потерять)</h2>
     <div class="divider"></div>
