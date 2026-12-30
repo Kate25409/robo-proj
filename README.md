@@ -7,7 +7,9 @@
 ## Ссылки и документы проекта
 
 - [Спецификация (Google Sheets)](https://docs.google.com/spreadsheets/d/1ruwER6dqF3ypTqQfOfZkpXFEKXW1Qi9lTX8Oy6_lNBE/edit?gid=0#gid=0)
-- [Интерактивная инструкция сборки (HTML, с превью лица и схемами пинов)](docs/assembly-guide.html)
+- [Живая интерактивная инструкция (GitHub Pages)](https://kate25409.github.io/robo-proj/) — открывается прямо на телефоне, с живыми моргающими эмоциями
+- [Интерактивная инструкция сборки (HTML, локальный файл)](docs/assembly-guide.html)
+- [Подарочная карточка и QR-код для печати](gift/gift-card.png) ([чистый QR](gift/qr-clean.png))
 - [Пошаговая инструкция сборки (Markdown)](docs/assembly-guide.md)
 - [Памятка для ИИ-агента (`AGENTS.md`)](AGENTS.md) — точное железо, пины, нюансы `MH2024K-24SS` и команды пересборки лиц/звуков
 - Авторские эмоции (`faces/`): 11 эмоций + 2 кадра плавного моргания (`128×64`, 1-bit)
