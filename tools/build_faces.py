@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FACES_DIR = ROOT / "faces"
 OUTPUT_PY = ROOT / "firmware" / "faces.py"
 GUIDE_HTML = ROOT / "docs" / "assembly-guide.html"
+INDEX_HTML = ROOT / "docs" / "index.html"
 PREVIEW_PNG = FACES_DIR / "_preview_sheet.png"
 
 WIDTH = 128
@@ -154,6 +155,8 @@ def sync_html_guide(moods: list[str], frames_vlsb: dict[str, bytes]) -> bool:
     )
     updated = pattern.sub(lambda _: block, html, count=1)
     GUIDE_HTML.write_text(updated, encoding="utf-8")
+    if INDEX_HTML.exists():
+        INDEX_HTML.write_text(updated, encoding="utf-8")
     return True
 
 
